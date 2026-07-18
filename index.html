@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070b24">
+  <title>ロボットの うちゅうめいろ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="title-area">
+      <div class="logo" aria-hidden="true">🤖</div>
+      <div>
+        <p class="eyebrow">スター・トレジャー</p>
+        <h1>ロボットの<br class="mobile-break"> うちゅうめいろ</h1>
+      </div>
+    </header>
+
+    <section class="score-panel" aria-label="ゲームの じょうほう">
+      <div class="coin-score"><span aria-hidden="true">🪙</span> コイン <strong id="coinCount">0 / 5</strong></div>
+      <div class="timer"><span aria-hidden="true">⏱</span> <strong id="timeCount">0:00</strong></div>
+    </section>
+
+    <section class="toolbar" aria-label="めいろの せってい">
+      <fieldset class="difficulty">
+        <legend>むずかしさ</legend>
+        <label><input type="radio" name="level" value="easy" checked><span>かんたん</span></label>
+        <label><input type="radio" name="level" value="normal"><span>ふつう</span></label>
+        <label><input type="radio" name="level" value="hard"><span>むずかしい</span></label>
+      </fieldset>
+      <button id="newMaze" class="new-button" type="button">↻ あたらしい めいろ</button>
+    </section>
+
+    <section class="game-card">
+      <div id="mission" class="mission" aria-live="polite">コインを ぜんぶ あつめよう！</div>
+      <div id="mazeWrap" class="maze-wrap">
+        <canvas id="maze" role="img" aria-label="ロボットで コインを あつめる うちゅうめいろ"></canvas>
+      </div>
+      <p id="hint" class="hint">やじるしキー または WASDで うごかそう！</p>
+    </section>
+
+    <section class="controls" aria-label="ロボットを うごかす ボタン">
+      <button class="move up" data-direction="up" type="button" aria-label="うえ">▲<small>うえ</small></button>
+      <button class="move left" data-direction="left" type="button" aria-label="ひだり">◀<small>ひだり</small></button>
+      <button class="move down" data-direction="down" type="button" aria-label="した">▼<small>した</small></button>
+      <button class="move right" data-direction="right" type="button" aria-label="みぎ">▶<small>みぎ</small></button>
+    </section>
+  </main>
+
+  <div id="winModal" class="win-modal" hidden>
+    <canvas id="confetti" aria-hidden="true"></canvas>
+    <div class="win-box" role="dialog" aria-modal="true" aria-labelledby="winTitle">
+      <div class="win-stars" aria-hidden="true">✨ 🤖 🏆 ✨</div>
+      <h2 id="winTitle">ミッション<br>クリア！</h2>
+      <div class="result-grid">
+        <p>あつめた コイン<strong id="resultCoins">5 / 5</strong></p>
+        <p>クリア タイム<strong id="resultTime">0:00</strong></p>
+      </div>
+      <button id="playAgain" type="button">もういっかい！</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
